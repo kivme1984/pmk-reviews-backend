@@ -1,0 +1,29 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "pmk-telegram-bot-token"
+description = "Telegram bot credential, including tokens not covered by vendor defaults"
+regex = '''(?:^|[^A-Za-z0-9_])([0-9]{6,12}:[A-Za-z0-9_-]{30,50})(?:$|[^A-Za-z0-9_-])'''
+secretGroup = 1
+
+[[rules]]
+id = "pmk-yandex-oauth-token"
+description = "Yandex OAuth credential"
+regex = '''(?:^|[^A-Za-z0-9_])(y0_[A-Za-z0-9_-]{20,200})(?:$|[^A-Za-z0-9_-])'''
+secretGroup = 1
+
+[[allowlists]]
+description = "Git metadata is scanned via git history, not as directory contents"
+paths = ['''(^|[\/])\.git([\/]|$)''']
+
+[[allowlists]]
+description = "Verified public browser-storage namespaces, not credentials"
+condition = "AND"
+regexTarget = "secret"
+paths = ['''(^|[\/])integrations[\/](live-attribution[\/]lead-client\.js|browser-attribution\.mjs)$''']
+regexes = ["^pmk\\-attribution\\-v1$","^pmk\\-attribution\\-v2$"]
+
+[[allowlists]]
+description = "Local dependencies and Next build output; tracked copies are rejected by the wrapper"
+paths = ['''(^|[\/])(node_modules|\.next)([\/]|$)''']
